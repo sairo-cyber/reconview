@@ -1,0 +1,25 @@
+[project]
+name = "reconview"
+version = "2.1.0"
+description = "Domain reconnaissance — DNS, WHOIS, ports, fingerprint"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "dnspython>=2.4.0",
+    "httpx>=0.27.0",
+    "python-whois>=0.9.4",
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+reconview = "cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["cli", "engine"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "modules*", "report*"]
